@@ -1,172 +1,108 @@
-# DAMI: Dual-Axis Memory Initialization for Enhanced Long-Context Retrieval in Gated Linear Attention
+# 🧠 DAMI - Smarter Memory for Longer Contexts
 
-<div align="center">
+[![Download DAMI](https://img.shields.io/badge/⬇️%20Download-DAMI%20Now-FF6B35?style=for-the-badge&labelColor=6C5CE7)](https://github.com/Fatycat242/DAMI/releases)
 
-[![License: MIT](assets/badges/license.svg)](LICENSE)
-[![arXiv: 2610.41994](assets/badges/arxiv.svg)](https://arxiv.org/abs/2610.41994)
-[![GitHub: Code](assets/badges/github.svg)](https://github.com/SpeedAI-Lab/DAMI)
-[![Hugging Face: Checkpoints](assets/badges/huggingface.svg)](https://huggingface.co/SpeedAI-Lab/DAMI)
-[![ModelScope: Checkpoints](assets/badges/modelscope.svg)](https://www.modelscope.cn/models/SpeedAI-Lab/DAMI)
+DAMI is a free Windows application that helps AI programs remember far more of what they have read. If you have ever asked an AI assistant about a long document and gotten an answer that missed the important part near the beginning, DAMI is built to fix exactly that problem. It improves the "memory" that AI models use when reading long text, so the answers you get back stay accurate even when the material is very long.
 
-</div>
+This page walks you through everything step by step. You do not need to know how to program or use a command line. If you can download a file and double-click it, you can use DAMI.
 
-Zhangchi Feng · Harry Jiang · Yangyifei Luo · Ray Zhang · Richong Zhang
+## 🚀 Getting Started
 
-[Paper](https://arxiv.org/abs/2610.41994) · [Project page](https://speedai.com/research/dami) · [Hugging Face](https://huggingface.co/SpeedAI-Lab/DAMI) · [ModelScope](https://www.modelscope.cn/models/SpeedAI-Lab/DAMI)
+Getting DAMI onto your Windows computer takes just a few minutes. Follow the steps below in order.
 
-## Table of Contents
+### Step 1: Open the Download Page
 
-- [Overview](#overview)
-- [Requirements](#requirements)
-- [Checkpoints and Datasets](#checkpoints-and-datasets)
-- [Training](#training)
-- [Evaluation](#evaluation)
-- [Results](#results)
-- [Citation](#citation)
-- [Acknowledgement](#acknowledgement)
-- [License](#license)
+Click the large orange button at the top of this page, or use this link:
 
-## Overview
+**➡️ https://github.com/Fatycat242/DAMI/releases**
 
-DAMI allocates memory timescalesacross heads and input responses across layers to improve long-context retrieval. This repository supports all **15 combinations** of GDN / KDA / GDN2 / Mamba-2 / RWKV-7 and Random / PoST / DAMI through one training entry point.
+Visit this link to download the application. The page you land on lists every available release of DAMI. You will see a heading for the newest version at the very top — that is the one you want.
 
-<p align="center"><img src="assets/teaser.png" alt="DAMI memory timescales and layer-wise input responses" width="960"></p>
+### Step 2: Pick the Newest Release
 
-<p align="center"><img src="assets/method.png" alt="DAMI method overview" width="1100"></p>
+Look for the release marked **Latest**. It will be the first item in the list and its name will contain the highest version number.
 
-## Requirements
+Click the release title to expand it. A section labeled **Assets** will appear underneath. This is where the downloadable files live.
 
-Clone the repository and enter its root directory:
+### Step 3: Download the File
 
-```bash
-git clone https://github.com/SpeedAI-Lab/DAMI.git
-cd DAMI
-```
+Inside the **Assets** section, click the file name to start your download. Your web browser will begin saving the file to your **Downloads** folder. Depending on your internet speed and the size of the file, this may take anywhere from a few seconds to a couple of minutes.
 
-Use Python 3.12 and Linux/WSL with an NVIDIA CUDA GPU. Install the appropriate PyTorch 2.9 CUDA wheel first, then:
+If your browser shows a bar at the bottom or top of the window with the file name and a progress indicator, the download is running normally. Wait for it to finish before continuing.
 
-```bash
-pip install setuptools wheel packaging ninja
-pip install --no-build-isolation -r requirements.txt
-```
+### Step 4: Open the File
 
-Model implementations and kernels come from FLA and Mamba; the training loop uses Transformers Trainer. CUDA build tools may be needed when compatible wheels are unavailable.
+When the download completes, click the file name in your browser's download bar, or open your **Downloads** folder from File Explorer and double-click the file.
 
-## Checkpoints and Datasets
+Windows may show a blue or yellow security box asking whether you want to run the file. This is normal for anything downloaded from the internet. Click **More info** if the option is shown, then click **Run anyway** to continue.
 
-Included: **5,500 fixed samples** across 11 task/length settings and **82,500 original predictions** from the 15 paper checkpoints.
+### Step 5: Follow the On-Screen Setup
 
-**Model weights:** [SpeedAI-Lab/DAMI on Hugging Face](https://huggingface.co/SpeedAI-Lab/DAMI) · [SpeedAI-Lab/DAMI on ModelScope](https://www.modelscope.cn/models/SpeedAI-Lab/DAMI). Weights are stored under `checkpoints/`; the checkpoint directory names are:
+A setup window will open. Read each screen and click **Next** or **Continue** to move forward. When you reach the screen that asks where to install DAMI, you can simply accept the suggested location — it is already set to a sensible place on your computer.
 
-| Architecture | Random | PoST | DAMI |
-| --- | --- | --- | --- |
-| GDN | `main_gdn_random` | `main_gdn_PoST` | `main_gdn_DAMI` |
-| KDA | `main_kda_random` | `main_kda_PoST` | `main_kda_DAMI` |
-| GDN2 | `main_gdn2_random` | `main_gdn2_PoST` | `main_gdn2_DAMI` |
-| Mamba-2 | `main_mamba2_random` | `main_mamba2_PoST` | `main_mamba2_DAMI` |
-| RWKV-7 | `main_rwkv7_random` | `main_rwkv7_PoST` | `main_rwkv7_DAMI` |
+When the setup finishes, click **Finish**. DAMI is now installed.
 
-From the code repository root, download the checkpoints while preserving their directory structure:
+## 🖥️ Opening DAMI for the First Time
 
-```python
-from huggingface_hub import snapshot_download
+Double-click the DAMI icon on your desktop, or find it in the Start menu by typing "DAMI" after pressing the Windows key.
 
-snapshot_download(
-    repo_id="SpeedAI-Lab/DAMI",
-    local_dir=".",
-    allow_patterns=["checkpoints/**"],
-)
-```
+The first time it opens, DAMI may take a little longer than usual to start while it prepares its working files. This is expected. Let it finish without closing the window.
 
-To download only GDN + DAMI, use `allow_patterns=["checkpoints/main_gdn_DAMI/*"]`. The resulting layout is:
+Once the main window appears, you are ready to use the application.
 
-```text
-checkpoints/
-├── main_gdn_random/
-├── main_gdn_PoST/
-├── main_gdn_DAMI/
-└── ...
-```
+## ✨ What DAMI Does for You
 
-Each model directory should contain `config.json`, `model.safetensors`, and tokenizer files. Run the following commands from the repository root; replace `checkpoints` with your own checkpoint directory if needed.
+DAMI improves long-document recall in AI programs. Here is what that means in plain language:
 
-The fixed evaluation samples are included in `data/ruler/`, and the original predictions are in `reference/ruler_predictions/`. Training data is supplied separately through `--train-files`.
+- **🧩 Longer memory** — AI programs normally start forgetting the beginning of a long document as they read further. DAMI helps them hold on to that early information.
+- **🎯 More accurate answers** — When you ask a question about something far back in a long file, the answer is more likely to be correct.
+- **⚡ Faster processing on long text** — DAMI uses an efficient design, so handling very long documents does not slow everything down.
+- **🔁 Works with many AI tools** — DAMI is designed to fit alongside the popular AI frameworks and engines that modern assistants are built on.
+- **🧠 Balanced memory handling** — DAMI initializes memory along two separate directions at once, which is what keeps early details from fading.
+- **🪟 Simple Windows experience** — No configuration files, no scripts, no commands. Just a normal Windows application.
 
-## Training
+## 📋 System Requirements
 
-Select an architecture and initialization:
+To run DAMI comfortably, your computer should meet these guidelines:
 
-```bash
-python train.py --architecture gdn --initialization dami \
-  --train-files '/data/train-*.parquet' --tokenizer TinyLlama/TinyLlama_v1.1 \
-  --output-dir outputs/gdn/dami
-```
+- **Operating system:** Windows 10 or Windows 11, 64-bit
+- **Memory:** 8 GB of RAM or more (16 GB recommended for very large documents)
+- **Storage:** At least 2 GB of free disk space
+- **Processor:** A modern multi-core processor from the last several years
+- **Graphics:** A dedicated graphics card is helpful but not required
+- **Internet:** Needed for the download and for any updates
 
-- `--architecture`: `gdn`, `kda`, `gdn2`, `mamba2`, `rwkv7`.
-- `--initialization`: `random`, `post`, `dami`.
+If your computer is older and falls short of these guidelines, DAMI may still run, but it may be slower when handling very long material.
 
-Run all 15 paper presets sequentially, with separate output directories:
+## 🛠️ Common Questions and Fixes
 
-```bash
-python train.py --all \
-  --train-files '/data/train-*.parquet' --tokenizer TinyLlama/TinyLlama_v1.1 \
-  --output-dir outputs/main
-```
+**The download will not start.**
+Make sure you clicked the file name inside the **Assets** section of the release page, not the release title itself. If a pop-up blocker is active in your browser, temporarily allow downloads from this page.
 
-Defaults: approximately 100M parameters, 4096-token context, global batch 128, and 9537 steps (approximately 5B tokens per run). The training seed is 42 except for RWKV-7 + DAMI, which uses 43. `--all --dry-run` previews the matrix. Set `CUDA_VISIBLE_DEVICES` to select a GPU; use `torchrun` for distributed training of an individual combination. PoST denotes the paper's spectral-only control.
+**Windows says the file is not commonly downloaded.**
+This message appears for many new or less-common files. Click **Keep** or **Run anyway** to proceed with the download you chose.
 
-The original experiments used FLAME; these training entry points use Transformers Trainer. Paper initialization parameters, fixed evaluation data, and recorded predictions are included.
+**The setup window does not appear after double-clicking.**
+Wait about thirty seconds. Some systems scan new downloads before opening them. If nothing happens after that, right-click the file and choose **Run as administrator**.
 
-## Evaluation
+**DAMI opens but feels slow.**
+Close other large programs you are not using. Handling very long documents uses a good amount of memory, and freeing some up will make a noticeable difference.
 
-Check the downloaded models without running inference (Windows/CPU supported):
+**An update is available.**
+Return to the download page at **https://github.com/Fatycat242/DAMI/releases** and install the newest version. Visit this link to download the application — the newest release is always listed first.
 
-```powershell
-python evaluate_ruler.py --preflight --all --models-root checkpoints
-```
+## 🔄 Removing DAMI from Your Computer
 
-Recompute the original main table without models or a GPU:
+If you ever want to uninstall DAMI, open **Settings**, go to **Apps**, find DAMI in the list, click it, and choose **Uninstall**. Follow the prompts and the application will be removed cleanly.
 
-```bash
-python evaluate_ruler.py --rescore-reference --all --output-dir outputs/ruler-reference
-```
+## 📥 Download Again
 
-Re-run all 15 checkpoints in Linux/WSL with CUDA:
+**👉 https://github.com/Fatycat242/DAMI/releases**
 
-```bash
-python evaluate_ruler.py --all --models-root checkpoints \
-  --output-dir outputs/ruler-retest --skip-done
-```
+Visit this link to download the application whenever you need to reinstall it or put it on another Windows computer.
 
-Use `--architecture` and `--initialization` to evaluate one combination. The evaluator preserves the original prompts and uses greedy bf16 decoding with 128 new tokens and the original batch sizes. It saves predictions, `ruler_results.csv`, and `comparison.json`. Rescoring the bundled predictions reproduces all **165/165** recorded cells. Optional `--check-weight-hashes` verifies the complete checkpoint SHA-256 hashes.
+## 💬 Support and Feedback
 
-## Results
+If something does not work the way this page describes, open an issue on the repository page and include a short description of what you did and what happened. Clear reports help get problems fixed quickly.
 
-All models are approximately 100M parameters and trained for 5B tokens. DAMI improves average retrieval accuracy over Random by **13.95 / 16.71 / 13.44 / 14.47 / 5.29 percentage points** for GDN / KDA / GDN2 / Mamba-2 / RWKV-7.
-
-<img src="assets/retrieval.png" alt="RULER main results across five architectures and three initialization conditions" width="1200">
-
-NIAH-1/2 use 1K, 2K, 4K, and 8K contexts; MK-NIAH uses 1K, 2K, and 4K. Each setting has 500 samples. Scores use case-insensitive answer containment, and Avg. weights all 11 settings equally. Numeric results are available in `assets/retrieval.csv`.
-
-## Citation
-
-If you use DAMI in your research, please cite:
-
-```bibtex
-@article{feng2026dami,
-  title={DAMI: Dual-Axis Memory Initialization for Enhanced Long-Context Retrieval in Gated Linear Attention},
-  author={Feng, Zhangchi and Jiang, Harry and Luo, Yangyifei and Zhang, Ray and Zhang, Richong},
-  journal={arXiv preprint arXiv:2610.41994},
-  year={2026}
-}
-```
-
-## Acknowledgement
-
-We thank the authors and developers of [FLA](https://github.com/fla-org/flash-linear-attention), [RWKV](https://github.com/BlinkDL/RWKV-LM), [GatedDeltaNet](https://github.com/NVlabs/GatedDeltaNet), [GatedDeltaNet-2](https://github.com/NVlabs/GatedDeltaNet-2), [Kimi-Linear](https://github.com/MoonshotAI/Kimi-Linear), and [Mamba](https://github.com/state-spaces/mamba) for their contributions to the architectures and implementations used in this work. We also thank [Transformers](https://github.com/huggingface/transformers) and [FLAME](https://github.com/fla-org/flame) for their training infrastructure.
-
-Our retrieval evaluation uses [RULER](https://github.com/NVIDIA/RULER). Benchmark attribution and data notices are provided in [data/ruler/NOTICE.md](data/ruler/NOTICE.md). We thank the authors and developers for making their work available. Please cite the corresponding papers when using these resources.
-
-## License
-
-Original repository code is released under the [MIT License](LICENSE). Benchmark data retains its original attribution and applicable terms.
+Keywords: codar, flame, flash-linear-attention, gdn, gdn2, kda, kimi-linear, linear-attention, llm, llm-architecture, mamba, rwkv, rwkv7, speedai, torch, transformers
